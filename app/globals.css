@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Belt-and-braces fallback for the .reveal animation (components/ui/Reveal.tsx):
+ * if JS hasn't run yet for any reason, never leave content permanently
+ * hidden for users who've asked for reduced motion.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/*
+ * Adaptive header color: smooth transition between normal and light
+ * (over-dark-section) states. Migrated verbatim from the source page's
+ * inline <style> block. Only color-related properties are touched -- no
+ * layout/size/spacing changes. The `.header--light` / `.backtotop--light`
+ * classes are toggled by Header.tsx / BackToTop.tsx based on scroll
+ * position, replacing the original's direct classList manipulation.
+ */
+#site-header {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+#site-header a[aria-label] > span[aria-hidden='true'],
+#site-header .nav-link,
+#site-header #language-switch,
+#site-header #language-switch #lang-en,
+#site-header #language-switch > span[aria-hidden='true'],
+#site-header #mobile-menu-button {
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+#site-header.header--light {
+  background-color: rgba(10, 10, 20, 0.55);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+#site-header.header--light a[aria-label] > span[aria-hidden='true'] {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+#site-header.header--light a[aria-label]:hover > span[aria-hidden='true'],
+#site-header.header--light a[aria-label]:focus > span[aria-hidden='true'] {
+  border-color: #0000db;
+  color: #0000db;
+}
+
+#site-header.header--light small {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+#site-header.header--light .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+#site-header.header--light .nav-link:hover,
+#site-header.header--light .nav-link:focus {
+  color: #0000db;
+}
+
+#site-header.header--light #language-switch {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+#site-header.header--light #language-switch:hover,
+#site-header.header--light #language-switch:focus {
+  border-color: #0000db;
+  color: #0000db;
+}
+
+#site-header.header--light #mobile-menu-button {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+#site-header.header--light #mobile-menu-button:hover,
+#site-header.header--light #mobile-menu-button:focus {
+  border-color: #0000db;
+}
+
+#site-header.header--light #mobile-menu-button > span {
+  background-color: #ffffff;
+  box-shadow:
+    0 -5px 0 #ffffff,
+    0 5px 0 #ffffff;
+}
+
+#back-to-top.backtotop--light {
+  background-color: rgba(10, 10, 20, 0.55);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+#back-to-top.backtotop--light:hover,
+#back-to-top.backtotop--light:focus {
+  border-color: #0000db;
+  color: #0000db;
+}
+
+.kontak-cta {
+  position: relative;
+  overflow: hidden;
+  background-color: #0000db;
+}
+
+.kontak-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.kontak-cta:hover::after {
+  animation: kontak-cta-shimmer 0.9s ease;
+}
+
+@keyframes kontak-cta-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
