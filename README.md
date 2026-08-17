@@ -86,11 +86,17 @@ needed to run this project as it stands today.
 
 ```text
 pakuantara-nextjs/
-├── app/                  # App Router: layout, page, metadata routes, error/loading/not-found
+├── app/
+│   ├── layout.tsx        # Root layout: html/body + global providers only (no site chrome)
+│   ├── not-found.tsx     # Standalone 404 -- outside (site), so no Header/Footer/BackToTop
+│   ├── error.tsx, loading.tsx, sitemap.ts, robots.ts
+│   └── (site)/           # Route group: everything that gets the site chrome
+│       ├── layout.tsx    # Header + {children} + Footer + BackToTop
+│       └── page.tsx      # Homepage
 ├── components/
 │   ├── layout/           # Header, MobilePanel, Footer, BackToTop
 │   ├── sections/         # One component per homepage section (Hero, Faq, Contact, ...)
-│   ├── ui/                # IconSprite, canvases, PageLoader, NoiseOverlay, ScrollReveal
+│   ├── ui/                # IconSprite, canvases, PageLoader, NoiseOverlay, Reveal
 │   └── providers/        # I18nProvider (client-side language context)
 ├── lib/
 │   ├── i18n/dictionary.ts     # Typed ID/EN translation table (258 keys)
@@ -102,6 +108,12 @@ pakuantara-nextjs/
 ├── proxy.ts              # Per-request CSP nonce (Next.js 16's renamed "middleware")
 └── next.config.ts        # Static security headers
 ```
+
+`app/not-found.tsx` sits outside the `(site)` route group on purpose, so it
+renders under the root layout only — no Header/Footer/BackToTop — with
+hardcoded English copy independent of the i18n dictionary. Everything
+else (currently just the homepage) lives inside `app/(site)/` and gets
+the full site chrome via `app/(site)/layout.tsx`.
 
 See `MIGRATION_MAP.md` for a full table mapping every original HTML
 section/element to its destination file, and the reasoning behind each

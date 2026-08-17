@@ -5,9 +5,6 @@ import { I18nProvider } from '@/components/providers/I18nProvider';
 import { IconSprite } from '@/components/ui/IconSprite';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
-import { Header } from '@/components/layout/Header';
-import { BackToTop } from '@/components/layout/BackToTop';
-import { Footer } from '@/components/layout/Footer';
 import {
   organizationJsonLd,
   websiteJsonLd,
@@ -62,8 +59,15 @@ export const viewport: Viewport = {
 
 const jsonLdBlocks = [organizationJsonLd, websiteJsonLd, webPageJsonLd, servicesJsonLd, faqJsonLd];
 
+/**
+ * Root layout: owns <html>/<body> and only the chrome that truly belongs
+ * on every route (icon sprite defs used throughout, page loader, noise
+ * overlay, and the i18n context). Header/Footer/BackToTop live in
+ * app/(site)/layout.tsx instead, so standalone routes -- currently just
+ * app/not-found.tsx -- render without them.
+ */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Set by middleware.ts on every request; forwarded to Next's own inline
+  // Set by proxy.ts on every request; forwarded to Next's own inline
   // scripts automatically per Next.js's documented nonce-CSP pattern, and
   // applied explicitly below to our JSON-LD tags.
   const nonce = (await headers()).get('x-nonce') ?? undefined;
@@ -90,10 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <PageLoader />
           <NoiseOverlay />
           <IconSprite />
-          <Header />
           {children}
-          <Footer />
-          <BackToTop />
         </I18nProvider>
       </body>
     </html>

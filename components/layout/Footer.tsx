@@ -128,7 +128,7 @@ export function Footer() {
           <span className="text-[10px] md:text-[9px] leading-normal text-black/60">
             &copy; {year} PAKUANTARA. {t('footer.copyright_suffix')}
           </span>
-          <div className="flex items-center gap-4.5">
+          <div className="flex items-center gap-2">
             <a href="#" className="text-[10px] md:text-[9px] text-black/60 no-underline transition-colors hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-inset">
               {t('footer.privacy')}
             </a>

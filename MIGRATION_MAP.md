@@ -22,6 +22,8 @@ both clearly marked below).
 | --- | --- | --- |
 | `<head>` meta/OG/Twitter tags | `app/layout.tsx` (`export const metadata`) | Next.js Metadata API generates these tags instead of hand-written `<meta>` |
 | 5× `<script type="application/ld+json">` | `lib/structured-data.ts` + rendered in `app/layout.tsx` | Extracted to typed constants so they're covered by TypeScript and reused as data, not markup |
+| Header/Footer/BackToTop chrome | `app/(site)/layout.tsx` | Split out of the root layout so standalone routes (`app/not-found.tsx`) can render without them — Next.js has no per-page opt-out of the root layout, so this is the standard route-group pattern for that |
+| homepage markup | `app/(site)/page.tsx` (moved from `app/page.tsx`) | Sits inside the `(site)` route group so it gets the Header/Footer chrome above |
 | `<script src="cdn.tailwindcss.com">` + inline `tailwind.config` | `tailwind.config.ts`, `postcss.config.mjs`, `app/globals.css` | Replaced the CDN build with a proper installed Tailwind pipeline (purged, cached, no runtime JS cost) |
 | `#i18n-data` JSON script (258 keys × 2 locales) | `lib/i18n/dictionary.ts` | Migrated to a typed `Record<Locale, Record<TranslationKey,string>>` so a typo'd key is a compile error, not a silent `[missing]` at runtime |
 | i18n engine (`applyTranslations`, `data-i18n` scanning) | `components/providers/I18nProvider.tsx` | Rebuilt as a React context (`useI18n()`) instead of DOM `textContent` mutation; same localStorage key & default locale |

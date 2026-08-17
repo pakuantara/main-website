@@ -218,3 +218,26 @@ anymore. `ScrollReveal.tsx` was deleted. Re-verified after the fix: clean
 production (`next start`) response inspection confirming every stagger
 delay (0/90/180/270/360/450ms) is emitted as a normal server-rendered
 inline `style` attribute rather than injected after the fact.
+
+## Fixes applied after initial delivery (2)
+
+**404 page now stands alone (no Header/Footer/BackToTop), and is
+English-only,** per explicit request. This required a small route
+restructure, since Next.js has no per-page way to opt out of the root
+layout:
+
+- `app/layout.tsx` now owns only `<html>`/`<body>` plus the chrome that
+  genuinely belongs on every route: `I18nProvider`, `IconSprite`,
+  `PageLoader`, `NoiseOverlay`.
+- `app/(site)/layout.tsx` (new) renders `Header`, `{children}`, `Footer`,
+  `BackToTop` — the marketing-site chrome. `app/page.tsx` moved to
+  `app/(site)/page.tsx` to sit inside this group.
+- `app/not-found.tsx` sits outside the `(site)` group, so it renders under
+  the root layout only — no Header/Footer/BackToTop. Its content was
+  rewritten as fully self-contained, hardcoded English (no dependency on
+  `I18nProvider`/`lib/i18n/dictionary.ts`), per the request.
+- Re-verified: clean `tsc --noEmit`, `eslint .`, `vitest run` (7/7),
+  `next build` (routes `/` and `/_not-found` both present), and a live
+  `next start` check confirming the homepage has exactly one
+  `id="site-header"` and one `<footer>`, while `/some-nonexistent-page`
+  (404) has zero of each and returns `HTTP 404` with the new English copy.
